@@ -33,6 +33,14 @@ class TicketPolicy
         return $user->isStaff();
     }
 
+    /**
+     * Support figures and their CSV export.
+     */
+    public function viewReports(User $user): bool
+    {
+        return $user->isAdmin();
+    }
+
     public function view(User $user, Ticket $ticket): bool
     {
         return $user->isStaff() || $ticket->requester_id === $user->id;
