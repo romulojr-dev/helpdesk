@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\UserRole;
 use Database\Factories\UserFactory;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -52,6 +53,28 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         'is_active' => true,
         'is_demo' => false,
     ];
+
+    /** Attributes a demo account may not change about itself. */
+    private const array DEMO_LOCKED = ['name', 'email', 'password', 'two_factor_secret'];
+
+    /**
+     * Demo accounts are shared by every visitor, so they are protected at the
+     * model, which covers Livewire actions and package routes alike.
+     */
+    protected static function booted(): void
+    {
+        static::updating(function (User $user): void {
+            if ($user->is_demo && auth()->id() === $user->id && $user->isDirty(self::DEMO_LOCKED)) {
+                throw new AuthorizationException(__('Demo accounts cannot be changed.'));
+            }
+        });
+
+        static::deleting(function (User $user): void {
+            if ($user->is_demo) {
+                throw new AuthorizationException(__('Demo accounts cannot be deleted.'));
+            }
+        });
+    }
 
     /**
      * Get the attributes that should be cast.
