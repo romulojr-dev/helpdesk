@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // The host ends TLS at its own proxy, so read the scheme and client from its headers.
+        $middleware->trustProxies(at: '*');
         $middleware->web(append: [EnsureUserIsActive::class]);
         $middleware->alias(['role' => EnsureUserHasRole::class]);
     })
