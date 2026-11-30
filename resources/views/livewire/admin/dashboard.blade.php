@@ -1,4 +1,5 @@
 @php
+    use App\Enums\ExportStatus;
     use App\Enums\TicketPriority;
     use App\Support\Duration;
 @endphp
@@ -94,6 +95,46 @@
                     </div>
                 @endforeach
             </dl>
+        </section>
+
+        <section class="mt-10 border-t-2 border-sign pt-8" aria-labelledby="export-heading" @if ($export?->isBeingPrepared()) wire:poll.3s @endif>
+            <h2 id="export-heading" class="mb-1 text-row font-extrabold">{{ __('Export') }}</h2>
+            <p class="mb-4 max-w-[70ch] text-detail text-muted">{{ __('A CSV file with one row for each ticket created or resolved in the range.') }}</p>
+
+            <flux:button
+                variant="primary"
+                icon:trailing="arrow-down-tray"
+                wire:click="export"
+                :disabled="(bool) $export?->isBeingPrepared()"
+                class="h-12! px-6! text-base!"
+            >
+                {{ __('Export CSV') }}
+            </flux:button>
+
+            <div role="status" class="mt-4 empty:hidden">
+                @if ($export)
+                    @php($days = __(':from to :to', ['from' => $export->from_date->isoFormat('D MMM YYYY'), 'to' => $export->to_date->isoFormat('D MMM YYYY')]))
+
+                    @if ($export->isBeingPrepared())
+                        <p class="font-extrabold">{{ __('Preparing the CSV for :days.', ['days' => $days]) }}</p>
+                    @elseif ($export->hasFile())
+                        <p>
+                            <a href="{{ route('exports.download', $export) }}" class="inline-flex min-h-11 items-center font-extrabold underline underline-offset-4 wrap-anywhere" download>
+                                {{ __('Download :name', ['name' => $export->downloadName()]) }}
+                            </a>
+                        </p>
+                        <p class="text-detail text-muted">
+                            {{ trans_choice('{1} 1 ticket, :days.|[0,*] :count tickets, :days.', $export->row_count, ['days' => $days]) }}
+                        </p>
+                    @elseif ($export->status === ExportStatus::Ready)
+                        <p>{{ __('That file is no longer available. Export it again.') }}</p>
+                    @elseif ($export->status === ExportStatus::Failed)
+                        <p class="font-extrabold">{{ __('The export failed. Try again.') }}</p>
+                    @else
+                        <p>{{ __('The last export is taking too long. Try again.') }}</p>
+                    @endif
+                @endif
+            </div>
         </section>
     @endif
 </div>
