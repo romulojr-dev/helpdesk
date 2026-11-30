@@ -10,3 +10,9 @@ Artisan::command('inspire', function () {
 
 // API tokens expire after thirty days; clear out the dead ones.
 Schedule::command('sanctum:prune-expired --hours=24')->daily();
+
+// The demo is shared, so visitors' changes are cleared daily. It is checked often
+// because the host sleeps when idle and would miss a set time of day.
+Schedule::command('demo:reset --force --if-stale')
+    ->everyFifteenMinutes()
+    ->when(fn (): bool => (bool) config('helpdesk.demo_mode'));

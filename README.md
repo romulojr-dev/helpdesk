@@ -32,6 +32,8 @@ With `DEMO_MODE=true` (the default in `.env.example`) the front and sign-in page
 
 The same accounts work with the API: `customer@demo.test`, `agent@demo.test` and `admin@demo.test`, password `password`. Never turn demo mode on for an installation that holds real data.
 
+`php artisan demo:reset` puts the demo tickets back and removes exports, keeping accounts. In demo mode this also happens by itself once a day.
+
 ## Run it locally
 
 Needs PHP 8.4, Composer, Node 24 and Docker.
