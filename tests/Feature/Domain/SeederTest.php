@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\TicketStatus;
 use App\Enums\UserRole;
 use App\Models\Category;
 use App\Models\Comment;
@@ -42,6 +43,29 @@ it('seeds history that is consistent and in the past', function () {
             expect($ticket->resolved_at->gte($ticket->first_responded_at))->toBeTrue();
         }
     });
+});
+
+it('seeds the demo customer with one reply still due and one running late', function () {
+    config(['helpdesk.demo_mode' => true]);
+
+    $this->seed(DatabaseSeeder::class);
+
+    $waiting = User::query()->where('email', 'customer@demo.test')->sole()
+        ->requestedTickets()->get()
+        ->filter(fn (Ticket $ticket): bool => $ticket->isAwaitingFirstReply());
+
+    expect($waiting->filter(fn (Ticket $ticket): bool => $ticket->firstReplyIsLate()))->not->toBeEmpty()
+        ->and($waiting->reject(fn (Ticket $ticket): bool => $ticket->firstReplyIsLate()))->not->toBeEmpty();
+});
+
+it('does not invite a reply on a closed demo ticket', function () {
+    config(['helpdesk.demo_mode' => true]);
+
+    $this->seed(DatabaseSeeder::class);
+
+    $closed = Ticket::query()->where('status', TicketStatus::Closed)->pluck('id');
+
+    expect(Comment::query()->whereIn('ticket_id', $closed)->where('body', 'like', '%Reply here%')->count())->toBe(0);
 });
 
 it('seeds only the catalog outside demo mode', function () {

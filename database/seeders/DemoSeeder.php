@@ -11,6 +11,7 @@ use App\Models\Ticket;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
@@ -46,6 +47,24 @@ class DemoSeeder extends Seeder
         'Refunds' => ['Refund not yet received', 'Request refund for unused licence'],
         'Maintenance' => ['Air conditioner is leaking', 'Broken chair in the lobby', 'Ceiling light is out'],
         'Office supplies' => ['Out of printer toner', 'Need more whiteboard markers'],
+    ];
+
+    /** @var list<array{string, string, string, TicketPriority, int}> category, subject, description, priority, minutes ago */
+    private const array RECENT = [
+        [
+            'Invoices',
+            'Receipt shows our old billing address',
+            'The latest receipt still has our previous office address. Can it be reissued?',
+            TicketPriority::Medium,
+            50,
+        ],
+        [
+            'Maintenance',
+            'Meeting room door will not lock',
+            'The lock on meeting room A spins without catching. We keep equipment in there.',
+            TicketPriority::High,
+            20,
+        ],
     ];
 
     public function run(): void
@@ -101,11 +120,43 @@ class DemoSeeder extends Seeder
                 }
 
                 if ($resolvedAt !== null) {
-                    $this->comment($ticket, $agent, 'This is fixed on our side. Reply here if it happens again.', $resolvedAt);
+                    $closing = $status === TicketStatus::Closed
+                        ? 'This is fixed, so I am closing the ticket.'
+                        : 'This is fixed on our side. Reply here if it happens again.';
+
+                    $this->comment($ticket, $agent, $closing, $resolvedAt);
                 }
 
                 $number++;
             }
+        }
+
+        $this->recentTickets($customers[0], $agents[0], $categories, $now);
+    }
+
+    /**
+     * Unanswered tickets young enough to still be inside their reply target, so
+     * the demo shows both a reply that is due and one that is running late.
+     *
+     * @param  Collection<int|string, Category>  $categories
+     */
+    private function recentTickets(User $customer, User $agent, Collection $categories, CarbonImmutable $now): void
+    {
+        foreach (self::RECENT as [$categoryName, $subject, $description, $priority, $minutesAgo]) {
+            $createdAt = $now->subMinutes($minutesAgo);
+
+            $ticket = new Ticket([
+                'category_id' => $categories->firstOrFail('name', $categoryName)->id,
+                'subject' => $subject,
+                'description' => $description,
+            ]);
+            $ticket->forceFill([
+                'requester_id' => $customer->id,
+                'assignee_id' => $agent->id,
+                'priority' => $priority,
+                'created_at' => $createdAt,
+                'updated_at' => $createdAt,
+            ])->save();
         }
     }
 

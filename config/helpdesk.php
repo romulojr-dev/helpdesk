@@ -14,4 +14,20 @@ return [
 
     'demo_mode' => (bool) env('DEMO_MODE', false),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Service level targets
+    |--------------------------------------------------------------------------
+    |
+    | Calendar hours from the moment a ticket is created, by priority.
+    |
+    */
+
+    'sla' => [
+        'urgent' => ['first_response' => 1, 'resolution' => 8],
+        'high' => ['first_response' => 4, 'resolution' => 24],
+        'medium' => ['first_response' => 8, 'resolution' => 72],
+        'low' => ['first_response' => 24, 'resolution' => 120],
+    ],
+
 ];

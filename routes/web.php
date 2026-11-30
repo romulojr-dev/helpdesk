@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DemoLoginController;
+use App\Livewire\Tickets;
+use App\Models\Ticket;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -10,7 +13,18 @@ Route::post('demo-login/{role}', DemoLoginController::class)
     ->name('demo.login');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+    Route::livewire('tickets', Tickets\Index::class)
+        ->can('create', Ticket::class)
+        ->name('tickets.index');
+    Route::livewire('tickets/create', Tickets\Create::class)
+        ->can('create', Ticket::class)
+        ->name('tickets.create');
+    Route::livewire('tickets/{ticket}', Tickets\Show::class)
+        ->can('view', 'ticket')
+        ->whereNumber('ticket')
+        ->name('tickets.show');
 });
 
 require __DIR__.'/settings.php';
