@@ -61,7 +61,7 @@ CI runs Pint, Larastan and Pest on every pull request.
 
 ## API
 
-Version 1 lives under `/api/v1` and uses the same policies and business rules as the web app: tokens, listing and showing tickets, opening a ticket, changing one, and replying. Requests are limited to 60 a minute per user. Accounts with two-factor authentication cannot get a token.
+Version 1 lives under `/api/v1` and uses the same policies and business rules as the web app: tokens, listing and showing tickets, opening a ticket, changing one, and replying. Requests are limited to 60 a minute per user. Tokens last 30 days, and changing or resetting the password revokes them. Accounts with two-factor authentication cannot get a token.
 
 ```bash
 curl -X POST http://localhost:8000/api/v1/tokens \
