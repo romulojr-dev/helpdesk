@@ -20,4 +20,16 @@ class StoreCommentRequest extends FormRequest
             'body' => ['required', 'string', 'max:5000'],
         ];
     }
+
+    /**
+     * Descriptions for the generated API documentation.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'body' => ['description' => 'The reply, up to 5000 characters.', 'example' => 'Restarting it fixed the problem.'],
+        ];
+    }
 }

@@ -28,4 +28,19 @@ class IndexTicketsRequest extends FormRequest
             'page' => ['sometimes', 'integer', 'min:1'],
         ];
     }
+
+    /**
+     * Descriptions for the generated API documentation.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function queryParameters(): array
+    {
+        return [
+            'status' => ['description' => 'Only tickets with this status: open, pending, resolved or closed.', 'example' => 'open'],
+            'priority' => ['description' => 'Only tickets with this priority: low, medium, high or urgent.', 'example' => 'high'],
+            'per_page' => ['description' => 'Tickets per page, 1 to 100.', 'example' => 20],
+            'page' => ['description' => 'The page to return.', 'example' => 1],
+        ];
+    }
 }

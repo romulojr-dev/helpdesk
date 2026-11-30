@@ -17,4 +17,18 @@ class StoreTokenRequest extends FormRequest
             'device_name' => ['required', 'string', 'max:255'],
         ];
     }
+
+    /**
+     * Descriptions for the generated API documentation.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'email' => ['description' => 'The email you sign in with.', 'example' => 'customer@demo.test'],
+            'password' => ['description' => 'Its password.', 'example' => 'password'],
+            'device_name' => ['description' => 'A name to recognise the token by.', 'example' => 'laptop'],
+        ];
+    }
 }

@@ -35,4 +35,18 @@ class StoreTicketRequest extends FormRequest
             'description' => $this->string('description')->value(),
         ];
     }
+
+    /**
+     * Descriptions for the generated API documentation.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'subject' => ['description' => 'A short summary, up to 255 characters.', 'example' => 'Printer prints blank pages'],
+            'category_id' => ['description' => 'The category the problem belongs to.', 'example' => 1],
+            'description' => ['description' => 'The problem, up to 5000 characters.', 'example' => 'Every page comes out white.'],
+        ];
+    }
 }

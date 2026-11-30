@@ -9,8 +9,23 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * @group Tokens
+ */
 class TokenController extends Controller
 {
+    /**
+     * Get a token
+     *
+     * Exchange an email and password for a bearer token that lasts 30 days.
+     * Five attempts a minute for each account.
+     *
+     * @unauthenticated
+     *
+     * @response 201 {"data": {"token": "1|Yh3fQ0exampletoken", "token_type": "Bearer", "expires_at": "2026-12-30T09:00:00.000000Z"}}
+     * @response 403 scenario="Two-factor account" {"message": "Accounts with two-factor authentication cannot get an API token."}
+     * @response 422 scenario="Wrong password" {"message": "These credentials do not match our records.", "errors": {"email": ["These credentials do not match our records."]}}
+     */
     public function store(StoreTokenRequest $request): JsonResponse
     {
         $password = $request->string('password')->value();

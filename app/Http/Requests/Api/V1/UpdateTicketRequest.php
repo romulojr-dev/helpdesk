@@ -67,4 +67,18 @@ class UpdateTicketRequest extends FormRequest
 
         return $changes;
     }
+
+    /**
+     * Descriptions for the generated API documentation.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'status' => ['description' => 'open, pending, resolved or closed.', 'example' => 'resolved'],
+            'priority' => ['description' => 'low, medium, high or urgent.', 'example' => 'high'],
+            'assignee_id' => ['description' => 'The id of an active agent, or null to unassign.', 'example' => 2],
+        ];
+    }
 }
