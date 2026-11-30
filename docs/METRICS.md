@@ -30,6 +30,32 @@ Measured 2026-11-30 at commit `f7e4498` (branch `feat/notifications`).
 
 Mailpit runs on the same machine, so these figures say nothing about the delay of a remote mail provider.
 
+## CSV export: built during the request, or queued
+
+Measured 2026-11-30 at commit `0b395d4`, on the 50,032 ticket data set described below.
+
+**Method**
+
+- An admin presses Export CSV on the dashboard in headless Edge. The time is the browser's duration for that Livewire update request.
+- Two ranges: 30 days (4,508 rows) and one year (50,028 rows, a file of about 7.9 MB).
+- Each run is warm-up requests, then measured ones: 5 and 20 for 30 days, 3 and 10 for one year. Runs alternated: queued, sync, queued, sync.
+- Only `QUEUE_CONNECTION` differed (`sync` or `database`). `APP_DEBUG` off, Debugbar off, Xdebug off, no config or route cache.
+- No worker ran during the queued runs. Afterwards `queue:work` built all 76 waiting files with no failures.
+
+**Median request time, milliseconds (minimum to maximum)**
+
+| Range | Sync, run 1 | Sync, run 2 | Queued, run 1 | Queued, run 2 |
+|---|---|---|---|---|
+| 30 days | 1048 (704 to 1392) | 548 (525 to 587) | 113 (51 to 1206) | 67 (50 to 110) |
+| 1 year | 7826 (4991 to 12425) | 4988 (4964 to 5017) | 119 (109 to 137) | 110 (88 to 128) |
+
+The first sync run was slower and less steady than the second; the cause was not investigated.
+
+**Time the worker spent on each file**
+
+- 30 days: median 505 ms (492 to 552), 50 jobs.
+- One year: 5 s for each of 26 jobs (`queue:work` reports whole seconds at this length).
+
 ## Pages on about 50,000 tickets: before and after tuning
 
 Measured 2026-11-30.

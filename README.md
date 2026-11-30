@@ -166,6 +166,8 @@ Query counts per page stayed the same, because relations were eager loaded from 
 | New ticket (2 emails) | 108 and 117 ms | 73 and 69 ms |
 | Staff reply (1 email) | 99 and 108 ms | 72 and 82 ms |
 
+**CSV export** of one year (50,028 rows), median request time over two runs: 7.8 and 5.0 s when built during the request, 119 and 110 ms when queued. The worker then needs about 5 s to build the file.
+
 **Test coverage:** 89.2% of lines, 390 tests (Xdebug, 2026-11-30).
 
 ## A debugging note: the container that wanted a read-only database
