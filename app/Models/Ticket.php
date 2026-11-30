@@ -60,6 +60,21 @@ class Ticket extends Model
         ];
     }
 
+    public function isAwaitingFirstReply(): bool
+    {
+        return $this->status === TicketStatus::Open && $this->first_responded_at === null;
+    }
+
+    public function firstReplyDueAt(): CarbonImmutable
+    {
+        return $this->created_at->addHours($this->priority->firstReplyHours());
+    }
+
+    public function firstReplyIsLate(): bool
+    {
+        return $this->isAwaitingFirstReply() && $this->firstReplyDueAt()->isPast();
+    }
+
     /**
      * @return BelongsTo<User, $this>
      */

@@ -13,4 +13,12 @@ enum TicketPriority: string
     {
         return ucfirst($this->value);
     }
+
+    /**
+     * Target for the first staff reply, in calendar hours.
+     */
+    public function firstReplyHours(): int
+    {
+        return config()->integer("helpdesk.sla.{$this->value}.first_response");
+    }
 }

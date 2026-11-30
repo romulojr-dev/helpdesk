@@ -22,7 +22,7 @@ it('signs in as the demo account of each role in one click', function (string $r
     $this->post(route('demo.login', $role))->assertRedirect(route('dashboard'));
 
     expect(auth()->user()?->email)->toBe("{$role}@demo.test");
-    $this->get(route('dashboard'))->assertOk();
+    $this->followingRedirects()->get(route('dashboard'))->assertOk();
 })->with(['customer', 'agent', 'admin']);
 
 it('offers the demo buttons on the home and login pages', function () {
