@@ -50,3 +50,9 @@ services:
         value: info
       - key: DEMO_MODE
         value: 'true'
+      # Error reporting. Leave empty until the Sentry project exists.
+      - key: SENTRY_LARAVEL_DSN
+        sync: false
+      # Set to 'true' for one deploy to send a test error, then remove it.
+      - key: SENTRY_TEST_ON_START
+        value: 'false'
