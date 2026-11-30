@@ -5,9 +5,15 @@
     </head>
     @php
         $user = auth()->user();
-        [$homeRoute, $homeLabel] = $user->isStaff()
-            ? ['dashboard', __('Dashboard')]
-            : ['tickets.index', __('My tickets')];
+        // Main links for the role, the home screen first: route => [label, routes that belong to it].
+        $links = match ($user->role) {
+            \App\Enums\UserRole::Customer => ['tickets.index' => [__('My tickets'), ['tickets.*']]],
+            \App\Enums\UserRole::Agent => ['inbox' => [__('Inbox'), ['inbox', 'tickets.*']]],
+            \App\Enums\UserRole::Admin => [
+                'dashboard' => [__('Dashboard'), ['dashboard']],
+                'inbox' => [__('Inbox'), ['inbox', 'tickets.*']],
+            ],
+        };
         $source = 'https://github.com/romulojr-dev/helpdesk';
     @endphp
     <body class="min-h-screen bg-white text-sign antialiased">
@@ -16,20 +22,23 @@
         </a>
 
         <header class="on-sign bg-sign text-white">
-            <div class="page flex h-18 items-center gap-5 sm:gap-10 lg:h-22">
-                <a href="{{ route($homeRoute) }}" class="text-2xl font-extrabold lg:text-3xl" wire:navigate>
+            {{-- Two main links do not fit beside the wordmark on the narrowest phones, so they wrap under it. --}}
+            <div class="page flex min-h-18 flex-wrap items-center gap-x-4 gap-y-0 py-2 sm:flex-nowrap sm:gap-x-10 lg:min-h-22">
+                <a href="{{ route(array_key_first($links)) }}" class="text-2xl font-extrabold lg:text-3xl" wire:navigate>
                     {{ config('app.name') }}
                 </a>
 
-                <nav aria-label="{{ __('Main') }}">
-                    <a
-                        href="{{ route($homeRoute) }}"
-                        @if (request()->routeIs('dashboard', 'tickets.*')) aria-current="page" @endif
-                        class="py-2 whitespace-nowrap aria-[current=page]:underline aria-[current=page]:decoration-white aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-8"
-                        wire:navigate
-                    >
-                        {{ $homeLabel }}
-                    </a>
+                <nav aria-label="{{ __('Main') }}" @class(['flex gap-4 sm:gap-7', 'max-[24rem]:order-last max-[24rem]:basis-full' => count($links) > 1])>
+                    @foreach ($links as $route => [$label, $section])
+                        <a
+                            href="{{ route($route) }}"
+                            @if (request()->routeIs(...$section)) aria-current="page" @endif
+                            class="py-2 whitespace-nowrap aria-[current=page]:underline aria-[current=page]:decoration-white aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-8"
+                            wire:navigate
+                        >
+                            {{ $label }}
+                        </a>
+                    @endforeach
                 </nav>
 
                 <div class="ms-auto flex items-center gap-6">

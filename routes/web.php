@@ -15,6 +15,10 @@ Route::post('demo-login/{role}', DemoLoginController::class)
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
+    Route::livewire('inbox', Tickets\Inbox::class)
+        ->can('viewInbox', Ticket::class)
+        ->name('inbox');
+
     Route::livewire('tickets', Tickets\Index::class)
         ->can('create', Ticket::class)
         ->name('tickets.index');
