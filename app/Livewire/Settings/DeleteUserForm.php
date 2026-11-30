@@ -18,6 +18,9 @@ class DeleteUserForm extends Component
      */
     public function deleteUser(Logout $logout): void
     {
+        // Checked before logging out, which would otherwise happen first.
+        abort_if(Auth::user()->is_demo, 403, __('Demo accounts cannot be deleted.'));
+
         $this->validate([
             'password' => $this->currentPasswordRules(),
         ]);

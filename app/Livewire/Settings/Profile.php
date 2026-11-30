@@ -36,6 +36,12 @@ class Profile extends Component
     {
         $user = Auth::user();
 
+        if ($user->is_demo) {
+            Flux::toast(variant: 'warning', text: __('Demo accounts cannot be changed.'));
+
+            return;
+        }
+
         if (config('fortify.lowercase_usernames')) {
             $this->email = Str::lower($this->email);
         }
@@ -83,6 +89,10 @@ class Profile extends Component
     public function showDeleteUser(): bool
     {
         $user = Auth::user();
+
+        if ($user->is_demo) {
+            return false;
+        }
 
         return ! $user instanceof MustVerifyEmail || $user->hasVerifiedEmail();
     }

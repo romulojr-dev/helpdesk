@@ -24,10 +24,17 @@ class CreateNewUser implements CreatesNewUsers
             'password' => $this->passwordRules(),
         ])->validate();
 
-        return User::create([
+        $user = User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => $input['password'],
         ]);
+
+        // The demo cannot deliver mail, so nobody could verify an address there.
+        if (config('helpdesk.demo_mode')) {
+            $user->markEmailAsVerified();
+        }
+
+        return $user;
     }
 }

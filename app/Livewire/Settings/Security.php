@@ -74,6 +74,8 @@ class Security extends Component
      */
     public function mount(DisableTwoFactorAuthentication $disableTwoFactorAuthentication): void
     {
+        abort_if((bool) auth()->user()->is_demo, 403, __('Demo accounts cannot be changed.'));
+
         $this->canManageTwoFactor = Features::canManageTwoFactorAuthentication();
 
         if ($this->canManageTwoFactor) {
