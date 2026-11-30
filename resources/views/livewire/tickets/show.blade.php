@@ -1,4 +1,5 @@
 @php
+    use App\Enums\TicketPriority;
     use App\Enums\TicketStatus;
 
     $viewer = auth()->user();
@@ -57,13 +58,14 @@
             <h2 id="details-heading" class="mb-3 text-row font-extrabold">{{ __('Ticket details') }}</h2>
 
             <dl class="grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:grid-cols-1">
-                @foreach ([
+                {{-- Staff change priority and handler with the controls below, so those rows are left out for them. --}}
+                @foreach (array_filter([
                     __('Number') => "#{$ticket->id}",
                     __('Department') => $department->name,
                     __('Category') => $ticket->category->name,
-                    __('Priority') => $ticket->priority->label(),
-                    __('Handled by') => $handler ?? __('Support team'),
-                ] as $term => $value)
+                    __('Priority') => $canUpdate ? null : $ticket->priority->label(),
+                    __('Handled by') => $canUpdate ? null : $handler ?? __('Support team'),
+                ]) as $term => $value)
                     <div class="border-b border-track py-2.5">
                         <dt class="text-detail text-muted">{{ $term }}</dt>
                         <dd class="flex items-center gap-2 font-extrabold wrap-anywhere tabular-nums">
@@ -75,6 +77,32 @@
                     </div>
                 @endforeach
             </dl>
+
+            @if ($canUpdate)
+                <div class="mt-5 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+                    <flux:select wire:model.live="status" wire:loading.attr="disabled" wire:target="status,priority,assigneeId" :label="__('Status')">
+                        @foreach (TicketStatus::cases() as $option)
+                            <flux:select.option :value="$option->value">{{ $option->label() }}</flux:select.option>
+                        @endforeach
+                    </flux:select>
+
+                    <flux:select wire:model.live="priority" wire:loading.attr="disabled" wire:target="status,priority,assigneeId" :label="__('Priority')">
+                        @foreach (TicketPriority::cases() as $option)
+                            <flux:select.option :value="$option->value">{{ $option->label() }}</flux:select.option>
+                        @endforeach
+                    </flux:select>
+
+                    <flux:select wire:model.live="assigneeId" wire:loading.attr="disabled" wire:target="status,priority,assigneeId" :label="__('Handled by')">
+                        <flux:select.option value="">{{ __('Unassigned') }}</flux:select.option>
+                        @if ($ticket->assignee && ! $agents->contains($ticket->assignee))
+                            <flux:select.option :value="$ticket->assignee->id" disabled>{{ __(':name (unavailable)', ['name' => $ticket->assignee->name]) }}</flux:select.option>
+                        @endif
+                        @foreach ($agents as $agent)
+                            <flux:select.option :value="$agent->id">{{ $agent->name }}</flux:select.option>
+                        @endforeach
+                    </flux:select>
+                </div>
+            @endif
         </section>
 
         <section class="min-w-0 lg:order-1" aria-labelledby="conversation-heading">
