@@ -1,0 +1,51 @@
+# Deployment
+
+One free Render web service, built from the `Dockerfile`, with an Aiven free MySQL database. The container runs Apache, a queue worker and the scheduler.
+
+## First deployment
+
+1. **Aiven:** create a free MySQL service. Note the host, port, database, user and password, and download the CA certificate.
+2. **App key:** run `php artisan key:generate --show` and keep the output.
+3. **Render:** create a Blueprint from this repository. It reads `render.yaml` and asks for these values:
+
+   | Variable | Value |
+   |---|---|
+   | `APP_KEY` | the key from step 2 |
+   | `APP_URL` | the service address, such as `https://helpdesk.onrender.com` |
+   | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | from Aiven |
+
+4. **Certificate:** in the service's Environment page, add a secret file named `mysql-ca.pem` holding the Aiven CA certificate. The first deploy fails until it exists.
+
+On every start the container caches the configuration, runs migrations and seeds the catalog and, because `DEMO_MODE` is `true`, the demo data. Seeding twice changes nothing.
+
+Render deploys `main` again once the CI checks pass.
+
+## Health and error reporting
+
+- `/health` returns 200 while the database answers and queued jobs are being picked up, and 503 otherwise. A job that has been ready for 10 minutes without a worker counts as a failure. Point an uptime monitor at it. Render's own check uses `/up`, which does not depend on the database, so that a slow database cannot block a deploy.
+- Create a free Sentry project for Laravel and enter its DSN as `SENTRY_LARAVEL_DSN`.
+- To confirm that production errors arrive, set `SENTRY_TEST_ON_START` to `true`, redeploy, check Sentry for the test error, then set it back to `false`.
+
+## Limits of the free plan
+
+- The service sleeps after 15 idle minutes and takes about a minute to wake.
+- Queued jobs run only while it is awake.
+- Mail is written to the log, not sent.
+- Local files are lost on restart.
+
+## Try the image locally
+
+With the local services running (`docker compose up -d`):
+
+```bash
+docker build -t helpdesk .
+docker compose exec mysql mysql -uroot -psecret -e "create database if not exists helpdesk_image"
+docker run --rm -p 10000:10000 --network ticketing-system_default \
+  -e APP_KEY="$(php artisan key:generate --show)" \
+  -e APP_ENV=production -e APP_URL=http://localhost:10000 \
+  -e DB_HOST=mysql -e DB_DATABASE=helpdesk_image -e DB_USERNAME=root -e DB_PASSWORD=secret \
+  -e MAIL_MAILER=log -e LOG_CHANNEL=stderr -e DEMO_MODE=true \
+  helpdesk
+```
+
+The app is then at http://localhost:10000. The network name follows the project folder; `docker network ls` shows it.

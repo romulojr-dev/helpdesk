@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DemoLoginController;
+use App\Http\Controllers\DownloadExportController;
 use App\Livewire\Tickets;
 use App\Models\Ticket;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,15 @@ Route::post('demo-login/{role}', DemoLoginController::class)
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+    Route::get('exports/{export}/download', DownloadExportController::class)
+        ->can('download', 'export')
+        ->whereNumber('export')
+        ->name('exports.download');
+
+    Route::livewire('inbox', Tickets\Inbox::class)
+        ->can('viewInbox', Ticket::class)
+        ->name('inbox');
 
     Route::livewire('tickets', Tickets\Index::class)
         ->can('create', Ticket::class)

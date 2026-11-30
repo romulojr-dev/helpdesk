@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\TicketPriority;
+use App\Enums\TicketSort;
 use App\Enums\TicketStatus;
 use Carbon\CarbonImmutable;
 use Database\Factories\TicketFactory;
@@ -114,6 +115,51 @@ class Ticket extends Model
     protected function unresolved(Builder $query): void
     {
         $query->whereIn('status', TicketStatus::unresolved());
+    }
+
+    /**
+     * Match a subject or requester name, or a ticket number such as "#12".
+     *
+     * @param  Builder<Ticket>  $query
+     */
+    #[Scope]
+    protected function search(Builder $query, string $term): void
+    {
+        $term = trim($term);
+
+        if ($term === '') {
+            return;
+        }
+
+        $like = '%'.addcslashes($term, '%_\\').'%';
+
+        $query->where(function (Builder $query) use ($term, $like): void {
+            // The matching names are found once, instead of once for every ticket.
+            $query->whereLike('subject', $like)
+                ->orWhereIn('requester_id', User::query()->select('id')->whereLike('name', $like));
+
+            if (preg_match('/^#?(\d{1,18})$/', $term, $number) === 1) {
+                $query->orWhere($query->qualifyColumn('id'), (int) $number[1]);
+            }
+        });
+    }
+
+    /**
+     * @param  Builder<Ticket>  $query
+     */
+    #[Scope]
+    protected function sortedBy(Builder $query, TicketSort $sort): void
+    {
+        // The rank columns hold each status and priority's position, so an index can
+        // sort them. The id keeps pages stable and follows the date's direction.
+        match ($sort) {
+            // Open tickets wait on staff, so they come before the ones waiting on the requester.
+            TicketSort::NeedsReply => $query->orderBy('status_rank')->orderByDesc('priority_rank')->oldest()->orderBy('id'),
+            TicketSort::Newest => $query->latest()->orderByDesc('id'),
+            TicketSort::Oldest => $query->oldest()->orderBy('id'),
+            TicketSort::Priority => $query->orderByDesc('priority_rank')->oldest()->orderBy('id'),
+            TicketSort::Updated => $query->latest('updated_at')->orderByDesc('id'),
+        };
     }
 
     /**

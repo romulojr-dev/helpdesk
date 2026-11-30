@@ -39,19 +39,21 @@ All three roles are open to anyone in one click, with no sign-up, on a working a
 
 ## Capabilities and Constraints
 
-Built so far: authentication, the three roles, ticket authorization rules, one-click demo logins, the data model and demo data, the customer ticket list, the new-ticket form, and the ticket page with replies.
+Built: authentication, the three roles and their authorization rules, one-click demo logins, the data model and demo data, the customer ticket list, the new-ticket form, the ticket page with replies and staff controls, automatic assignment, the agent inbox (views, filters, search, sorting, pagination, quick status changes, refresh, notices and keyboard shortcuts), queued email notifications, the admin dashboard with queued CSV export, a REST API with generated docs, a health endpoint and error tracking.
 
-Planned, not yet built: assignment, the agent inbox (filter, search, sort, pagination, inline status change, polling, filters kept in the URL, toasts, keyboard shortcuts), queued notifications, the admin dashboard with queued CSV export, a REST API with generated docs, a health endpoint and error tracking.
+Not yet done: the first deployment.
 
 Terminology and rules:
 
 - Status: `open`, `pending`, `resolved`, `closed`. A staff reply moves `open` to `pending`. A customer reply moves `pending` or `resolved` back to `open`. A closed ticket accepts no replies.
 - Priority: `low`, `medium`, `high`, `urgent`. Staff set it; new tickets start at `medium`.
 - The ticket form has subject, category and description, nothing else.
+- Staff may set any status, including reopening a closed ticket. Resolving or closing records the resolved time; reopening clears it.
+- Only active agents can be assigned.
 - Customers read statuses as "Waiting for support" (open), "Waiting for you" (pending), "Resolved" and "Closed". Staff read the stored words.
 - Customers see who handles their ticket, its priority and, until staff first reply, when that reply is due. Once the time passes, the ticket says support is running late.
 - The interface has a light theme only.
-- SLA targets in calendar hours (first response / resolution): urgent 1 / 8, high 4 / 24, medium 8 / 72, low 24 / 120. A ticket is compliant when it met both.
+- SLA targets in calendar hours (first response / resolution): urgent 1 / 8, high 4 / 24, medium 8 / 72, low 24 / 120. A ticket is compliant when it met both, judged by its current priority. A ticket resolved without a staff reply is not.
 - Dashboard metrics cover a date range: tickets created, tickets resolved, average first response, average resolution and SLA compliance.
 - Demo accounts cannot change their password or email, or delete themselves.
 
@@ -68,7 +70,7 @@ The name is "Helpdesk". Nothing else is fixed: the current starter-kit appearanc
 - Seeded demo data: named demo users and tickets across every category (`database/seeders/DemoSeeder.php`, `database/seeders/CatalogSeeder.php`). Figures derived from it are demo data and are labeled as such, never presented as real support results.
 - Public source: https://github.com/romulojr-dev/helpdesk
 - There are no customers, pilot users, testimonials or real support results, and none may be implied.
-- No performance figures have been recorded yet. Only measured numbers may be shown.
+- Measured figures and their methods are in `docs/METRICS.md`. Only measured numbers may be shown.
 
 ## Product Principles
 

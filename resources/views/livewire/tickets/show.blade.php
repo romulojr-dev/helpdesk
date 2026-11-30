@@ -20,9 +20,9 @@
 @endphp
 
 <div>
-    <a href="{{ route($isStaff ? 'dashboard' : 'tickets.index') }}" class="mb-4 inline-flex min-h-11 items-center gap-2 font-semibold underline" wire:navigate>
+    <a href="{{ route($isStaff ? 'inbox' : 'tickets.index') }}" class="mb-4 inline-flex min-h-11 items-center gap-2 font-semibold underline" wire:navigate>
         <flux:icon.arrow-left variant="mini" aria-hidden="true" />
-        {{ $isStaff ? __('Dashboard') : __('My tickets') }}
+        {{ $isStaff ? __('Inbox') : __('My tickets') }}
     </a>
 
     @if ($justSent)

@@ -16,11 +16,18 @@ class DashboardTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    public function test_staff_can_visit_the_dashboard(): void
+    public function test_admins_can_visit_the_dashboard(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+
+        $this->get(route('dashboard'))->assertOk();
+    }
+
+    public function test_agents_are_sent_to_the_inbox(): void
     {
         $this->actingAs(User::factory()->agent()->create());
 
-        $this->get(route('dashboard'))->assertOk();
+        $this->get(route('dashboard'))->assertRedirect(route('inbox'));
     }
 
     public function test_customers_are_sent_to_their_tickets(): void

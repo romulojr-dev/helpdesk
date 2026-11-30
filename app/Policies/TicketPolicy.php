@@ -25,6 +25,22 @@ class TicketPolicy
         return true;
     }
 
+    /**
+     * The staff inbox, which lists every ticket.
+     */
+    public function viewInbox(User $user): bool
+    {
+        return $user->isStaff();
+    }
+
+    /**
+     * Support figures and their CSV export.
+     */
+    public function viewReports(User $user): bool
+    {
+        return $user->isAdmin();
+    }
+
     public function view(User $user, Ticket $ticket): bool
     {
         return $user->isStaff() || $ticket->requester_id === $user->id;

@@ -1,0 +1,35 @@
+# Secrets, including secret files the host copies into the build context.
+.env
+.env.*
+!.env.example
+*.pem
+auth.json
+
+.git
+.github
+.impeccable
+.claude
+.idea
+.vscode
+
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+bootstrap/cache/*.php
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/testing/*
+storage/framework/views/*
+.phpunit.cache
+.phpunit.result.cache
+tests
+
+# Local planning files
+SPEC.md
+SUMMARY.md
+EXPECTED_OUTCOMES.md
+tasks
+docs/intent
