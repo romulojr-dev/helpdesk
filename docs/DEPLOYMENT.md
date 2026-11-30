@@ -16,6 +16,8 @@ One free Render web service, built from the `Dockerfile`, with an Aiven free MyS
 
 4. **Certificate:** in the service's Environment page, add a secret file named `mysql-ca.pem` holding the Aiven CA certificate. The first deploy fails until it exists.
 
+If the log says `Cannot connect to MySQL using SSL` and `no valid certs found`, the secret file does not hold a readable certificate. Paste the whole CA certificate again, from the `BEGIN CERTIFICATE` line to the `END CERTIFICATE` line.
+
 On every start the container caches the configuration, runs migrations and seeds the catalog and, because `DEMO_MODE` is `true`, the demo data. Seeding twice changes nothing.
 
 Render deploys `main` again once the CI checks pass.
