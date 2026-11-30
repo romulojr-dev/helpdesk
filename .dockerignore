@@ -18,11 +18,17 @@ public/build
 public/hot
 public/storage
 bootstrap/cache/*.php
+# Whatever the app has written locally, including exports and Debugbar records.
+storage/app/private/*
+storage/app/public/*
+storage/debugbar
 storage/logs/*
 storage/framework/cache/data/*
 storage/framework/sessions/*
 storage/framework/testing/*
 storage/framework/views/*
+# Keep the placeholders, so the folders still exist in the image.
+!storage/**/.gitignore
 .phpunit.cache
 .phpunit.result.cache
 tests
