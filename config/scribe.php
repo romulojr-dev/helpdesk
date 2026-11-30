@@ -58,7 +58,7 @@ return [
         'name' => 'Authorization',
         'use_value' => null,
         'placeholder' => '{YOUR_TOKEN}',
-        'extra_info' => 'Get a token from <code>POST /api/v1/tokens</code> with your email and password. It lasts 30 days. Accounts with two-factor authentication cannot get one.',
+        'extra_info' => 'Get a token from <code>POST /api/v1/tokens</code> with your email and password. It lasts 30 days, or until you change or reset your password. Accounts with two-factor authentication cannot get one.',
     ],
 
     'example_languages' => ['bash', 'javascript'],

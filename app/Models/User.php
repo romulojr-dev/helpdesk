@@ -93,6 +93,16 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         ];
     }
 
+    /**
+     * Called when the password is changed on purpose, so a token obtained with
+     * the old one stops working. Not a model event: signing in may rehash the
+     * same password, which must leave tokens alone.
+     */
+    public function revokeApiTokens(): void
+    {
+        $this->tokens()->delete();
+    }
+
     public function isStaff(): bool
     {
         return $this->role->isStaff();

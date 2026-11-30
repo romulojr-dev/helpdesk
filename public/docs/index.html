@@ -127,7 +127,7 @@ Customers see and create their own tickets. Agents and admins see every ticket a
         <h1 id="authenticating-requests">Authenticating requests</h1>
 <p>To authenticate requests, include an <strong><code>Authorization</code></strong> header with the value <strong><code>"Bearer {YOUR_TOKEN}"</code></strong>.</p>
 <p>All authenticated endpoints are marked with a <code>requires authentication</code> badge in the documentation below.</p>
-<p>Get a token from <code>POST /api/v1/tokens</code> with your email and password. It lasts 30 days. Accounts with two-factor authentication cannot get one.</p>
+<p>Get a token from <code>POST /api/v1/tokens</code> with your email and password. It lasts 30 days, or until you change or reset your password. Accounts with two-factor authentication cannot get one.</p>
 
         <h1 id="tokens">Tokens</h1>
 
@@ -374,46 +374,46 @@ fetch(url, {
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: [
         {
-            &quot;id&quot;: 51,
+            &quot;id&quot;: 57,
             &quot;subject&quot;: &quot;Eius et animi quos velit et.&quot;,
             &quot;description&quot;: &quot;Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.&quot;,
             &quot;status&quot;: &quot;open&quot;,
             &quot;priority&quot;: &quot;medium&quot;,
             &quot;department&quot;: &quot;dolores enim non&quot;,
             &quot;category&quot;: {
-                &quot;id&quot;: 28,
+                &quot;id&quot;: 34,
                 &quot;name&quot;: &quot;consequatur aut&quot;
             },
             &quot;requester&quot;: {
-                &quot;id&quot;: 33,
+                &quot;id&quot;: 41,
                 &quot;name&quot;: &quot;Prof. Mina Bauch&quot;
             },
             &quot;assignee&quot;: null,
             &quot;first_responded_at&quot;: null,
             &quot;resolved_at&quot;: null,
-            &quot;created_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;
+            &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
         },
         {
-            &quot;id&quot;: 52,
+            &quot;id&quot;: 58,
             &quot;subject&quot;: &quot;Tempora ex voluptatem laboriosam praesentium quis.&quot;,
             &quot;description&quot;: &quot;Fugit deleniti distinctio eum doloremque id aut libero. Veniam corporis dolorem mollitia. Nemo odit quia officia est dignissimos. Blanditiis odio veritatis excepturi doloribus delectus fugit.&quot;,
             &quot;status&quot;: &quot;open&quot;,
             &quot;priority&quot;: &quot;medium&quot;,
             &quot;department&quot;: &quot;ut et recusandae&quot;,
             &quot;category&quot;: {
-                &quot;id&quot;: 29,
+                &quot;id&quot;: 35,
                 &quot;name&quot;: &quot;voluptate accusamus&quot;
             },
             &quot;requester&quot;: {
-                &quot;id&quot;: 34,
+                &quot;id&quot;: 42,
                 &quot;name&quot;: &quot;Liliana Conroy&quot;
             },
             &quot;assignee&quot;: null,
             &quot;first_responded_at&quot;: null,
             &quot;resolved_at&quot;: null,
-            &quot;created_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;
+            &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
         }
     ],
     &quot;links&quot;: {
@@ -635,25 +635,25 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 53,
+        &quot;id&quot;: 59,
         &quot;subject&quot;: &quot;Eius et animi quos velit et.&quot;,
         &quot;description&quot;: &quot;Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.&quot;,
         &quot;status&quot;: &quot;open&quot;,
         &quot;priority&quot;: &quot;medium&quot;,
         &quot;department&quot;: &quot;tempora ex voluptatem&quot;,
         &quot;category&quot;: {
-            &quot;id&quot;: 30,
+            &quot;id&quot;: 36,
             &quot;name&quot;: &quot;non facere&quot;
         },
         &quot;requester&quot;: {
-            &quot;id&quot;: 35,
+            &quot;id&quot;: 43,
             &quot;name&quot;: &quot;Prof. Mina Bauch&quot;
         },
         &quot;assignee&quot;: null,
         &quot;first_responded_at&quot;: null,
         &quot;resolved_at&quot;: null,
-        &quot;created_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;,
-        &quot;updated_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;
+        &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
     }
 }</code>
  </pre>
@@ -819,35 +819,35 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 54,
+        &quot;id&quot;: 60,
         &quot;subject&quot;: &quot;Adipisci quidem nostrum qui commodi incidunt iure.&quot;,
         &quot;description&quot;: &quot;Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.&quot;,
         &quot;status&quot;: &quot;open&quot;,
         &quot;priority&quot;: &quot;medium&quot;,
         &quot;department&quot;: &quot;corporis dolorem mollitia&quot;,
         &quot;category&quot;: {
-            &quot;id&quot;: 31,
+            &quot;id&quot;: 37,
             &quot;name&quot;: &quot;aliquam veniam&quot;
         },
         &quot;requester&quot;: {
-            &quot;id&quot;: 36,
+            &quot;id&quot;: 44,
             &quot;name&quot;: &quot;Prof. Annabelle Kshlerin&quot;
         },
         &quot;assignee&quot;: null,
         &quot;first_responded_at&quot;: null,
         &quot;resolved_at&quot;: null,
-        &quot;created_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;,
-        &quot;updated_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;,
+        &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
         &quot;comments&quot;: [
             {
-                &quot;id&quot;: 43,
+                &quot;id&quot;: 45,
                 &quot;body&quot;: &quot;Odit quia officia est dignissimos neque blanditiis odio. Excepturi doloribus delectus fugit qui repudiandae laboriosam. Alias tenetur ratione nemo voluptate accusamus ut et.&quot;,
                 &quot;author&quot;: {
-                    &quot;id&quot;: 37,
+                    &quot;id&quot;: 45,
                     &quot;name&quot;: &quot;Fausto Conroy&quot;
                 },
                 &quot;from_support&quot;: false,
-                &quot;created_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;
+                &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
             }
         ]
     }
@@ -1014,25 +1014,25 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 55,
+        &quot;id&quot;: 61,
         &quot;subject&quot;: &quot;Adipisci quidem nostrum qui commodi incidunt iure.&quot;,
         &quot;description&quot;: &quot;Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.&quot;,
         &quot;status&quot;: &quot;open&quot;,
         &quot;priority&quot;: &quot;medium&quot;,
         &quot;department&quot;: &quot;nemo odit quia&quot;,
         &quot;category&quot;: {
-            &quot;id&quot;: 32,
+            &quot;id&quot;: 38,
             &quot;name&quot;: &quot;mollitia deleniti&quot;
         },
         &quot;requester&quot;: {
-            &quot;id&quot;: 38,
+            &quot;id&quot;: 46,
             &quot;name&quot;: &quot;Prof. Annabelle Kshlerin&quot;
         },
         &quot;assignee&quot;: null,
         &quot;first_responded_at&quot;: null,
         &quot;resolved_at&quot;: null,
-        &quot;created_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;,
-        &quot;updated_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;
+        &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
     }
 }</code>
  </pre>
@@ -1228,14 +1228,14 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 44,
+        &quot;id&quot;: 46,
         &quot;body&quot;: &quot;Et animi quos velit et fugiat. Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci.&quot;,
         &quot;author&quot;: {
-            &quot;id&quot;: 40,
+            &quot;id&quot;: 48,
             &quot;name&quot;: &quot;Gerhard Beier&quot;
         },
         &quot;from_support&quot;: false,
-        &quot;created_at&quot;: &quot;2026-11-30T08:54:11.000000Z&quot;
+        &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
     }
 }</code>
  </pre>

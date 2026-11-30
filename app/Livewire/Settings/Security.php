@@ -3,6 +3,7 @@
 namespace App\Livewire\Settings;
 
 use App\Concerns\PasswordValidationRules;
+use App\Models\User;
 use Exception;
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
@@ -110,9 +111,12 @@ class Security extends Component
             throw $e;
         }
 
-        Auth::user()->update([
+        /** @var User $user */
+        $user = Auth::user();
+        $user->update([
             'password' => $validated['password'],
         ]);
+        $user->revokeApiTokens();
 
         $this->reset('current_password', 'password', 'password_confirmation');
 
