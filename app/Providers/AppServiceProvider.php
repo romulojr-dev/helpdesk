@@ -2,12 +2,16 @@
 
 namespace App\Providers;
 
+use App\Services\Assignment\LeastBusyAssigner;
+use App\Services\Assignment\RoundRobinAssigner;
+use App\Services\Assignment\TicketAssigner;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use InvalidArgumentException;
 use Laravel\Passkeys\Passkey;
 use Laravel\Passkeys\Passkeys;
 
@@ -18,7 +22,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(TicketAssigner::class, function (): TicketAssigner {
+            $name = config()->string('helpdesk.assigner');
+
+            return $this->app->make(match ($name) {
+                'least_busy' => LeastBusyAssigner::class,
+                'round_robin' => RoundRobinAssigner::class,
+                default => throw new InvalidArgumentException("Unknown ticket assigner [{$name}]."),
+            });
+        });
     }
 
     /**
