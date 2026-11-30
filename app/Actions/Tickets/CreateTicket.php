@@ -4,6 +4,8 @@ namespace App\Actions\Tickets;
 
 use App\Models\Ticket;
 use App\Models\User;
+use App\Notifications\TicketAssigned;
+use App\Notifications\TicketCreated;
 use App\Services\Assignment\TicketAssigner;
 use Illuminate\Support\Facades\Gate;
 
@@ -20,8 +22,12 @@ final class CreateTicket
 
         $ticket = new Ticket($attributes);
         $ticket->requester()->associate($requester);
-        $ticket->assignee()->associate($this->assigner->pick($ticket));
+        $assignee = $this->assigner->pick($ticket);
+        $ticket->assignee()->associate($assignee);
         $ticket->save();
+
+        $requester->notify(new TicketCreated($ticket));
+        $assignee?->notify(new TicketAssigned($ticket));
 
         return $ticket;
     }

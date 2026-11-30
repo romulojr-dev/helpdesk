@@ -6,6 +6,7 @@ use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Notifications\TicketAssigned;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -21,7 +22,7 @@ final class UpdateTicket
      */
     public function handle(Ticket $ticket, User $actor, array $changes): Ticket
     {
-        return DB::transaction(function () use ($ticket, $actor, $changes): Ticket {
+        $updated = DB::transaction(function () use ($ticket, $actor, $changes): Ticket {
             $current = Ticket::query()->lockForUpdate()->findOrFail($ticket->id);
 
             Gate::forUser($actor)->authorize('update', $current);
@@ -42,6 +43,13 @@ final class UpdateTicket
 
             return $current;
         });
+
+        // Nobody needs an email about a ticket they just took themselves.
+        if ($updated->wasChanged('assignee_id') && $updated->assignee_id !== $actor->id) {
+            $updated->assignee?->notify(new TicketAssigned($updated));
+        }
+
+        return $updated;
     }
 
     /**
