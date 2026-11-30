@@ -56,6 +56,7 @@ Terminology and rules:
 - SLA targets in calendar hours (first response / resolution): urgent 1 / 8, high 4 / 24, medium 8 / 72, low 24 / 120. A ticket is compliant when it met both, judged by its current priority. A ticket resolved without a staff reply is not.
 - Dashboard metrics cover a date range: tickets created, tickets resolved, average first response, average resolution and SLA compliance.
 - Demo accounts cannot change their password or email, or delete themselves.
+- In demo mode, tickets and exports return to the seeded data once a day. Accounts are kept.
 
 Stack: Laravel 13, Livewire 4, Alpine.js, Tailwind CSS, MySQL 8.
 

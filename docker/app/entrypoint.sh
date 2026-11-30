@@ -21,6 +21,11 @@ php artisan migrate --force
 # Safe to repeat: seeds the catalog, plus demo accounts and tickets in demo mode.
 php artisan db:seed --force
 
+# Visitors share the demo, so clear their changes if a day has passed.
+if [ "${DEMO_MODE:-}" = "true" ]; then
+    php artisan demo:reset --force --if-stale
+fi
+
 # The free plan has no shell, so a test error is sent from here on request.
 if [ "${SENTRY_TEST_ON_START:-}" = "true" ]; then
     php artisan sentry:test || echo "The Sentry test error could not be sent." >&2

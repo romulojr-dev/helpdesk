@@ -20,6 +20,16 @@ On every start the container caches the configuration, runs migrations and seeds
 
 Render deploys `main` again once the CI checks pass.
 
+## Demo reset
+
+While `DEMO_MODE` is `true`, the tickets and exports return to the seeded demo data once a day: the app checks every 15 minutes and at start-up, so a sleeping service catches up when it wakes. Accounts are kept. To reset by hand:
+
+```bash
+php artisan demo:reset
+```
+
+It refuses to run when demo mode is off.
+
 ## Health and error reporting
 
 - `/health` returns 200 while the database answers and queued jobs are being picked up, and 503 otherwise. A job that has been ready for 10 minutes without a worker counts as a failure. Point an uptime monitor at it. Render's own check uses `/up`, which does not depend on the database, so that a slow database cannot block a deploy.
