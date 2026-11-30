@@ -25,6 +25,14 @@ class TicketPolicy
         return true;
     }
 
+    /**
+     * The staff inbox, which lists every ticket.
+     */
+    public function viewInbox(User $user): bool
+    {
+        return $user->isStaff();
+    }
+
     public function view(User $user, Ticket $ticket): bool
     {
         return $user->isStaff() || $ticket->requester_id === $user->id;
