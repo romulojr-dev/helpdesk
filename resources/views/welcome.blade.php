@@ -20,6 +20,11 @@
                     <flux:button variant="ghost" :href="route('register')">{{ __('Create account') }}</flux:button>
                 @endauth
             </div>
+
+            <p class="flex justify-center gap-6 text-detail">
+                <a href="{{ url('docs') }}" class="inline-flex min-h-11 items-center underline">{{ __('API docs') }}</a>
+                <a href="https://github.com/romulojr-dev/helpdesk" class="inline-flex min-h-11 items-center underline" target="_blank" rel="noopener">{{ __('Source code') }}</a>
+            </p>
         </main>
 
         @fluxScripts

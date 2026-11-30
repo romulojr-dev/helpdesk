@@ -1,0 +1,344 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/localhost:8000"
+        }
+    ],
+    "info": {
+        "name": "Helpdesk API",
+        "_postman_id": "6474109c-1a51-472a-9194-f4f58c0de4bf",
+        "description": "Tickets and replies over JSON, with the same permissions as the web app.",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Tokens",
+            "description": "",
+            "item": [
+                {
+                    "name": "Get a token",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tokens",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/tokens"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"customer@demo.test\",\"password\":\"password\",\"device_name\":\"laptop\"}"
+                        },
+                        "description": "Exchange an email and password for a bearer token that lasts 30 days.\nFive attempts a minute for each account.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\": {\"token\": \"1|Yh3fQ0exampletoken\", \"token_type\": \"Bearer\", \"expires_at\": \"2026-12-30T09:00:00.000000Z\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"Accounts with two-factor authentication cannot get an API token.\"}",
+                            "name": "Two-factor account"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\": \"These credentials do not match our records.\", \"errors\": {\"email\": [\"These credentials do not match our records.\"]}}",
+                            "name": "Wrong password"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Tickets",
+            "description": "",
+            "item": [
+                {
+                    "name": "List tickets",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tickets",
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "open",
+                                    "description": "Only tickets with this status: open, pending, resolved or closed.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "priority",
+                                    "value": "high",
+                                    "description": "Only tickets with this priority: low, medium, high or urgent.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "20",
+                                    "description": "Tickets per page, 1 to 100. Must be between 1 and 100.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "The page to return. Must be at least 1.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/tickets?status=open&priority=high&per_page=20&page=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Customers get their own tickets, staff get every ticket. Newest first."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"id\":51,\"subject\":\"Eius et animi quos velit et.\",\"description\":\"Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"dolores enim non\",\"category\":{\"id\":28,\"name\":\"consequatur aut\"},\"requester\":{\"id\":33,\"name\":\"Prof. Mina Bauch\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T08:54:11.000000Z\",\"updated_at\":\"2026-11-30T08:54:11.000000Z\"},{\"id\":52,\"subject\":\"Tempora ex voluptatem laboriosam praesentium quis.\",\"description\":\"Fugit deleniti distinctio eum doloremque id aut libero. Veniam corporis dolorem mollitia. Nemo odit quia officia est dignissimos. Blanditiis odio veritatis excepturi doloribus delectus fugit.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"ut et recusandae\",\"category\":{\"id\":29,\"name\":\"voluptate accusamus\"},\"requester\":{\"id\":34,\"name\":\"Liliana Conroy\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T08:54:11.000000Z\",\"updated_at\":\"2026-11-30T08:54:11.000000Z\"}],\"links\":{\"first\":\"\\\/?page=1\",\"last\":\"\\\/?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"\\\/?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"path\":\"\\\/\",\"per_page\":20,\"to\":2,\"total\":2}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Open a ticket",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tickets",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/tickets"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"subject\":\"Printer prints blank pages\",\"category_id\":1,\"description\":\"Every page comes out white.\"}"
+                        },
+                        "description": "Customers only. The ticket starts open with medium priority and is\nassigned to an agent. Category ids are shown on existing tickets."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\":{\"id\":53,\"subject\":\"Eius et animi quos velit et.\",\"description\":\"Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"tempora ex voluptatem\",\"category\":{\"id\":30,\"name\":\"non facere\"},\"requester\":{\"id\":35,\"name\":\"Prof. Mina Bauch\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T08:54:11.000000Z\",\"updated_at\":\"2026-11-30T08:54:11.000000Z\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"This action is unauthorized.\"}",
+                            "name": "Staff"
+                        }
+                    ]
+                },
+                {
+                    "name": "Show a ticket",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tickets\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/tickets\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ticket number."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Includes the conversation, oldest reply first."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":54,\"subject\":\"Adipisci quidem nostrum qui commodi incidunt iure.\",\"description\":\"Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"corporis dolorem mollitia\",\"category\":{\"id\":31,\"name\":\"aliquam veniam\"},\"requester\":{\"id\":36,\"name\":\"Prof. Annabelle Kshlerin\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T08:54:11.000000Z\",\"updated_at\":\"2026-11-30T08:54:11.000000Z\",\"comments\":[{\"id\":43,\"body\":\"Odit quia officia est dignissimos neque blanditiis odio. Excepturi doloribus delectus fugit qui repudiandae laboriosam. Alias tenetur ratione nemo voluptate accusamus ut et.\",\"author\":{\"id\":37,\"name\":\"Fausto Conroy\"},\"from_support\":false,\"created_at\":\"2026-11-30T08:54:11.000000Z\"}]}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"This action is unauthorized.\"}",
+                            "name": "Another customer's ticket"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\": \"Not found.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Change a ticket",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tickets\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/tickets\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ticket number."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"status\":\"resolved\",\"priority\":\"high\",\"assignee_id\":2}"
+                        },
+                        "description": "Staff only. Send any of status, priority and assignee_id. A null\nassignee_id unassigns the ticket. Resolving or closing records the\nresolved time; reopening clears it."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":55,\"subject\":\"Adipisci quidem nostrum qui commodi incidunt iure.\",\"description\":\"Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"nemo odit quia\",\"category\":{\"id\":32,\"name\":\"mollitia deleniti\"},\"requester\":{\"id\":38,\"name\":\"Prof. Annabelle Kshlerin\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T08:54:11.000000Z\",\"updated_at\":\"2026-11-30T08:54:11.000000Z\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"This action is unauthorized.\"}",
+                            "name": "Customer"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Replies",
+            "description": "",
+            "item": [
+                {
+                    "name": "Reply to a ticket",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tickets\/:ticket_id\/comments",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/tickets\/:ticket_id\/comments",
+                            "variable": [
+                                {
+                                    "id": "ticket_id",
+                                    "key": "ticket_id",
+                                    "value": 1,
+                                    "description": "The ticket number."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"body\":\"Restarting it fixed the problem.\"}"
+                        },
+                        "description": "Staff replies move an open ticket to pending. A customer reply moves a\npending or resolved ticket back to open. Closed tickets take no replies."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\":{\"id\":44,\"body\":\"Et animi quos velit et fugiat. Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci.\",\"author\":{\"id\":40,\"name\":\"Gerhard Beier\"},\"from_support\":false,\"created_at\":\"2026-11-30T08:54:11.000000Z\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"This action is unauthorized.\"}",
+                            "name": "Closed ticket"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "Authorization",
+                "type": "string"
+            }
+        ]
+    }
+}

@@ -42,7 +42,11 @@
                 </nav>
 
                 <div class="ms-auto flex items-center gap-6">
-                    <a href="{{ $source }}" class="hidden text-detail underline md:block" target="_blank" rel="noopener">
+                    <a href="{{ url('docs') }}" class="hidden text-detail whitespace-nowrap underline lg:block">
+                        {{ __('API docs') }}
+                    </a>
+
+                    <a href="{{ $source }}" class="hidden text-detail whitespace-nowrap underline lg:block" target="_blank" rel="noopener">
                         {{ __('Source code') }}
                     </a>
 
@@ -68,7 +72,10 @@
                             <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
                                 {{ __('Settings') }}
                             </flux:menu.item>
-                            <flux:menu.item :href="$source" icon="code-bracket" target="_blank" rel="noopener" class="md:hidden">
+                            <flux:menu.item :href="url('docs')" icon="book-open" class="lg:hidden">
+                                {{ __('API docs') }}
+                            </flux:menu.item>
+                            <flux:menu.item :href="$source" icon="code-bracket" target="_blank" rel="noopener" class="lg:hidden">
                                 {{ __('Source code') }}
                             </flux:menu.item>
                             <form method="POST" action="{{ route('logout') }}" class="w-full">
