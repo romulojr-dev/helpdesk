@@ -2,16 +2,21 @@
 
 namespace App\Livewire\Admin;
 
+use App\Actions\Reports\RequestTicketExport;
+use App\Models\Export;
 use App\Models\Ticket;
+use App\Models\User;
 use App\Services\Metrics\TicketMetricsService;
 use App\Support\DateRange;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
 /**
- * The admin's figures for a range of days, kept in the address.
+ * The admin's figures for a range of days, kept in the address, and the CSV
+ * export of that range.
  */
 class Dashboard extends Component
 {
@@ -41,6 +46,23 @@ class Dashboard extends Component
         [$this->from, $this->to] = $this->presetDays($preset);
     }
 
+    public function export(RequestTicketExport $requestExport): void
+    {
+        $this->authorize('viewReports', Ticket::class);
+
+        $range = $this->range();
+
+        // One at a time, so repeated clicks cannot pile up work in the queue.
+        if ($range === null || $this->latestExport()?->isBeingPrepared()) {
+            return;
+        }
+
+        /** @var User $user */
+        $user = Auth::user();
+
+        $requestExport->handle($user, $range);
+    }
+
     public function render(TicketMetricsService $metrics): View
     {
         $this->authorize('viewReports', Ticket::class);
@@ -49,8 +71,14 @@ class Dashboard extends Component
 
         return view('livewire.admin.dashboard', [
             'metrics' => $range === null ? null : $metrics->for($range),
+            'export' => $this->latestExport(),
             'chosen' => array_find_key(self::PRESETS, fn (string $label, int|string $preset): bool => $this->presetDays((string) $preset) === [$this->from, $this->to]),
         ]);
+    }
+
+    private function latestExport(): ?Export
+    {
+        return Export::query()->where('user_id', Auth::id())->latest('id')->first();
     }
 
     /**
