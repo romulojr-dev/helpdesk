@@ -134,7 +134,7 @@ A ticket is a journey with visible stops. Every screen says where the ticket is 
 
 The system is flat, high in contrast and plain spoken. Hierarchy comes from weight, ink rules and space. Status is written in words, and the line diagram shows the same fact as a shape. The interface is light only.
 
-It is built on the customer ticket screens (ticket list, new ticket, ticket, access refused). The agent inbox and admin dashboard are not yet built, so no data table, filter bar or chart styles are defined here.
+It is built on the customer ticket screens (ticket list, new ticket, ticket, access refused), the agent inbox and the admin dashboard. There are no charts, so no chart styles are defined here.
 
 **Key Characteristics:**
 
@@ -284,6 +284,18 @@ Components are blunt and legible. Free Flux controls are restyled to this system
 - **Pagination:** a 2px ink frame of 2.75rem items; the current page is filled black. No rule above it.
 - **Focus:** the 3px ring is white on the band and blue on white, including menus opened from the band.
 - **Skip link:** hidden until focused, then a white box with an ink border.
+
+### Segmented Choice
+
+A 2px ink frame holding a few buttons of semibold text, the chosen one filled black. Used for inbox views and date range presets; it wraps on narrow screens.
+
+### Inbox Row
+
+A compact row between ink rules: department bar, subject link with number, department, category and requester, then priority, handler, a status select and reply timing. Columns share one template with their headings from 64rem; below that the row stacks and the headings go. High and urgent priority, and an overdue reply, are 800 text. Only the subject is a link, because the row also holds a control.
+
+### Figure Row
+
+One dashboard figure between ink rules: name in row size, the tickets behind it in muted detail, and the value in page size at the far end (underneath on phones). A figure with nothing to average says so in words. No cards or charts.
 
 ### Ticket Row
 
