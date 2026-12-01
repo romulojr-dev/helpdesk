@@ -30,6 +30,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Alerts
+    |--------------------------------------------------------------------------
+    |
+    | A Discord or Slack incoming webhook that is told when staff make a ticket
+    | urgent. Leave it empty to switch alerts off.
+    |
+    */
+
+    'alerts' => [
+        'webhook_url' => env('HELPDESK_ALERT_WEBHOOK_URL'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Assignment
     |--------------------------------------------------------------------------
     |

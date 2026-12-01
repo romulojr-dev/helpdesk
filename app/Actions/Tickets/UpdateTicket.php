@@ -4,9 +4,11 @@ namespace App\Actions\Tickets;
 
 use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
+use App\Jobs\SendUrgentTicketAlert;
 use App\Models\Ticket;
 use App\Models\User;
 use App\Notifications\TicketAssigned;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -49,7 +51,24 @@ final class UpdateTicket
             $updated->assignee?->notify(new TicketAssigned($updated));
         }
 
+        if ($this->needsAlert($updated)) {
+            SendUrgentTicketAlert::dispatch($updated);
+        }
+
         return $updated;
+    }
+
+    /**
+     * An unfinished ticket that has just become urgent, once an hour at most, so
+     * that switching the priority back and forth cannot flood the channel.
+     */
+    private function needsAlert(Ticket $ticket): bool
+    {
+        return filled(config('helpdesk.alerts.webhook_url'))
+            && $ticket->wasChanged('priority')
+            && $ticket->priority === TicketPriority::Urgent
+            && in_array($ticket->status, TicketStatus::unresolved(), true)
+            && Cache::add("urgent-alert:{$ticket->id}", true, now()->addHour());
     }
 
     /**

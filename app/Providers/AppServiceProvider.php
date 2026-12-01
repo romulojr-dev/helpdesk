@@ -26,6 +26,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        // Sentry records the path of outgoing requests, and a webhook's path is
+        // its secret. Set here, before Sentry reads these while booting.
+        config([
+            'sentry.breadcrumbs.http_client_requests' => false,
+            'sentry.tracing.http_client_requests' => false,
+        ]);
+
         $this->app->bind(TicketAssigner::class, function (): TicketAssigner {
             $name = config()->string('helpdesk.assigner');
 

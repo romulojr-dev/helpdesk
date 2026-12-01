@@ -27,6 +27,7 @@ One click signs you in as a customer, agent or admin. The free host sleeps when 
 - Statuses move by themselves on replies: a staff reply makes an open ticket pending, a customer reply reopens it. Closed tickets take no replies.
 - Reply and resolution targets depend on priority, and the dashboard reports how often both were met.
 - Email is queued: ticket received, staff reply, customer reply and assignment.
+- Staff making a ticket urgent can alert a Discord or Slack channel through a webhook.
 
 ## Try the demo
 
@@ -140,7 +141,7 @@ erDiagram
 - **Writes go through actions** (`app/Actions`). The web screens and the API call the same classes, so status rules, assignment and notifications behave the same on both. Actions authorize the acting user themselves, and replies and changes lock the ticket row first.
 - **Authorization is layered.** `TicketPolicy` and `ExportPolicy` decide, and deny everything to inactive users. They are checked on routes, again in each Livewire action and form request, and in the actions.
 - **Assignment** is a `TicketAssigner` interface with a least busy and a round robin implementation, chosen by `HELPDESK_ASSIGNER`.
-- **Slow work is queued** on the database driver: email, and the CSV export, which reads tickets 500 at a time and quotes cells a spreadsheet would run as formulas.
+- **Slow work is queued** on the database driver: email, webhook alerts, and the CSV export, which reads tickets 500 at a time and quotes cells a spreadsheet would run as formulas.
 - **Dashboard figures** are computed by the database (`app/Services/Metrics`).
 - **Operations:** `/health` returns 503 when the database is unreachable or queued jobs are not being picked up, and unhandled errors go to Sentry when a DSN is set. One container runs the web server, queue worker and scheduler.
 

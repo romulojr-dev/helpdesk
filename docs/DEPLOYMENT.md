@@ -38,6 +38,15 @@ It refuses to run when demo mode is off.
 - Create a free Sentry project for Laravel and enter its DSN as `SENTRY_LARAVEL_DSN`.
 - To confirm that production errors arrive, set `SENTRY_TEST_ON_START` to `true`, redeploy, check Sentry for the test error, then set it back to `false`.
 
+## Urgent ticket alerts
+
+Optional. When staff make an unfinished ticket urgent, a queued job posts its number, subject, category, handler and link to a chat channel. A ticket alerts at most once an hour.
+
+1. Create an incoming webhook: in Discord, under the channel's Integrations settings; in Slack, through an app with Incoming Webhooks turned on.
+2. Enter the address as `HELPDESK_ALERT_WEBHOOK_URL`. On a service made before this setting existed, add the variable in the Environment page.
+
+Treat the address as a password, since anyone holding it can post to the channel. On a public demo, visitors write the ticket subjects, so use a channel made for this. Mentions and formatting in them are switched off.
+
 ## Limits of the free plan
 
 - The service sleeps after 15 idle minutes and takes about a minute to wake.
