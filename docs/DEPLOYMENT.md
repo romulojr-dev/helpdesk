@@ -11,7 +11,7 @@ One free Render web service, built from the `Dockerfile`, with an Aiven free MyS
    | Variable | Value |
    |---|---|
    | `APP_KEY` | the key from step 2 |
-   | `APP_URL` | the service address, such as `https://helpdesk.onrender.com` |
+   | `APP_URL` | the service address, such as `https://helpdesk.onrender.com`. The web server's redirects go there too |
    | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | from Aiven |
 
 4. **Certificate:** in the service's Environment page, add a secret file named `mysql-ca.pem` holding the Aiven CA certificate. The first deploy fails until it exists.

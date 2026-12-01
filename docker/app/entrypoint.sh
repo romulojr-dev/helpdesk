@@ -16,6 +16,10 @@ if [ -n "${MYSQL_ATTR_SSL_CA:-}" ] && [ ! -f "$MYSQL_ATTR_SSL_CA" ]; then
     exit 1
 fi
 
+# Apache builds redirects from this, so it takes APP_URL without a trailing slash.
+public_url="${APP_URL:-http://localhost:${PORT}}"
+export PUBLIC_URL="${public_url%/}"
+
 php artisan optimize
 php artisan migrate --force
 # Safe to repeat: seeds the catalog, plus demo accounts and tickets in demo mode.
