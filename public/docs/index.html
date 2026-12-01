@@ -118,7 +118,7 @@
         <h1 id="introduction">Introduction</h1>
 <p>Tickets and replies over JSON, with the same permissions as the web app.</p>
 <aside>
-    <strong>Base URL</strong>: <code>http://localhost:8000</code>
+    <strong>Base URL</strong>: <code>https://helpdesk-dfru.onrender.com</code>
 </aside>
 <p>Every address starts with <code>/api/v1</code>. Each user may make 60 requests a minute.</p>
 <p>On the public demo you can sign in as <code>customer@demo.test</code>, <code>agent@demo.test</code> or <code>admin@demo.test</code>, each with the password <code>password</code>.
@@ -147,7 +147,7 @@ Five attempts a minute for each account.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/tokens" \
+    "https://helpdesk-dfru.onrender.com/api/v1/tokens" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -160,7 +160,7 @@ Five attempts a minute for each account.</p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/tokens"
+    "https://helpdesk-dfru.onrender.com/api/v1/tokens"
 );
 
 const headers = {
@@ -331,7 +331,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/tickets?status=open&amp;priority=high&amp;per_page=20&amp;page=1" \
+    --get "https://helpdesk-dfru.onrender.com/api/v1/tickets?status=open&amp;priority=high&amp;per_page=20&amp;page=1" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -339,7 +339,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/tickets"
+    "https://helpdesk-dfru.onrender.com/api/v1/tickets"
 );
 
 const params = {
@@ -374,46 +374,46 @@ fetch(url, {
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: [
         {
-            &quot;id&quot;: 57,
+            &quot;id&quot;: 69,
             &quot;subject&quot;: &quot;Eius et animi quos velit et.&quot;,
             &quot;description&quot;: &quot;Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.&quot;,
             &quot;status&quot;: &quot;open&quot;,
             &quot;priority&quot;: &quot;medium&quot;,
             &quot;department&quot;: &quot;dolores enim non&quot;,
             &quot;category&quot;: {
-                &quot;id&quot;: 34,
+                &quot;id&quot;: 46,
                 &quot;name&quot;: &quot;consequatur aut&quot;
             },
             &quot;requester&quot;: {
-                &quot;id&quot;: 41,
+                &quot;id&quot;: 57,
                 &quot;name&quot;: &quot;Prof. Mina Bauch&quot;
             },
             &quot;assignee&quot;: null,
             &quot;first_responded_at&quot;: null,
             &quot;resolved_at&quot;: null,
-            &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
+            &quot;created_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;
         },
         {
-            &quot;id&quot;: 58,
+            &quot;id&quot;: 70,
             &quot;subject&quot;: &quot;Tempora ex voluptatem laboriosam praesentium quis.&quot;,
             &quot;description&quot;: &quot;Fugit deleniti distinctio eum doloremque id aut libero. Veniam corporis dolorem mollitia. Nemo odit quia officia est dignissimos. Blanditiis odio veritatis excepturi doloribus delectus fugit.&quot;,
             &quot;status&quot;: &quot;open&quot;,
             &quot;priority&quot;: &quot;medium&quot;,
             &quot;department&quot;: &quot;ut et recusandae&quot;,
             &quot;category&quot;: {
-                &quot;id&quot;: 35,
+                &quot;id&quot;: 47,
                 &quot;name&quot;: &quot;voluptate accusamus&quot;
             },
             &quot;requester&quot;: {
-                &quot;id&quot;: 42,
+                &quot;id&quot;: 58,
                 &quot;name&quot;: &quot;Liliana Conroy&quot;
             },
             &quot;assignee&quot;: null,
             &quot;first_responded_at&quot;: null,
             &quot;resolved_at&quot;: null,
-            &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
+            &quot;created_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;
         }
     ],
     &quot;links&quot;: {
@@ -590,7 +590,7 @@ assigned to an agent. Category ids are shown on existing tickets.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/tickets" \
+    "https://helpdesk-dfru.onrender.com/api/v1/tickets" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -604,7 +604,7 @@ assigned to an agent. Category ids are shown on existing tickets.</p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/tickets"
+    "https://helpdesk-dfru.onrender.com/api/v1/tickets"
 );
 
 const headers = {
@@ -635,25 +635,25 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 59,
+        &quot;id&quot;: 71,
         &quot;subject&quot;: &quot;Eius et animi quos velit et.&quot;,
         &quot;description&quot;: &quot;Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.&quot;,
         &quot;status&quot;: &quot;open&quot;,
         &quot;priority&quot;: &quot;medium&quot;,
         &quot;department&quot;: &quot;tempora ex voluptatem&quot;,
         &quot;category&quot;: {
-            &quot;id&quot;: 36,
+            &quot;id&quot;: 48,
             &quot;name&quot;: &quot;non facere&quot;
         },
         &quot;requester&quot;: {
-            &quot;id&quot;: 43,
+            &quot;id&quot;: 59,
             &quot;name&quot;: &quot;Prof. Mina Bauch&quot;
         },
         &quot;assignee&quot;: null,
         &quot;first_responded_at&quot;: null,
         &quot;resolved_at&quot;: null,
-        &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
-        &quot;updated_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
+        &quot;created_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;
     }
 }</code>
  </pre>
@@ -786,7 +786,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/tickets/1" \
+    --get "https://helpdesk-dfru.onrender.com/api/v1/tickets/1" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -794,7 +794,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/tickets/1"
+    "https://helpdesk-dfru.onrender.com/api/v1/tickets/1"
 );
 
 const headers = {
@@ -819,35 +819,35 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 60,
+        &quot;id&quot;: 72,
         &quot;subject&quot;: &quot;Adipisci quidem nostrum qui commodi incidunt iure.&quot;,
         &quot;description&quot;: &quot;Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.&quot;,
         &quot;status&quot;: &quot;open&quot;,
         &quot;priority&quot;: &quot;medium&quot;,
         &quot;department&quot;: &quot;corporis dolorem mollitia&quot;,
         &quot;category&quot;: {
-            &quot;id&quot;: 37,
+            &quot;id&quot;: 49,
             &quot;name&quot;: &quot;aliquam veniam&quot;
         },
         &quot;requester&quot;: {
-            &quot;id&quot;: 44,
+            &quot;id&quot;: 60,
             &quot;name&quot;: &quot;Prof. Annabelle Kshlerin&quot;
         },
         &quot;assignee&quot;: null,
         &quot;first_responded_at&quot;: null,
         &quot;resolved_at&quot;: null,
-        &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
-        &quot;updated_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
+        &quot;created_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;,
         &quot;comments&quot;: [
             {
-                &quot;id&quot;: 45,
+                &quot;id&quot;: 49,
                 &quot;body&quot;: &quot;Odit quia officia est dignissimos neque blanditiis odio. Excepturi doloribus delectus fugit qui repudiandae laboriosam. Alias tenetur ratione nemo voluptate accusamus ut et.&quot;,
                 &quot;author&quot;: {
-                    &quot;id&quot;: 45,
+                    &quot;id&quot;: 61,
                     &quot;name&quot;: &quot;Fausto Conroy&quot;
                 },
                 &quot;from_support&quot;: false,
-                &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
+                &quot;created_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;
             }
         ]
     }
@@ -969,7 +969,7 @@ resolved time; reopening clears it.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/tickets/1" \
+    "https://helpdesk-dfru.onrender.com/api/v1/tickets/1" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -983,7 +983,7 @@ resolved time; reopening clears it.</p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/tickets/1"
+    "https://helpdesk-dfru.onrender.com/api/v1/tickets/1"
 );
 
 const headers = {
@@ -1014,25 +1014,25 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 61,
+        &quot;id&quot;: 73,
         &quot;subject&quot;: &quot;Adipisci quidem nostrum qui commodi incidunt iure.&quot;,
         &quot;description&quot;: &quot;Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.&quot;,
         &quot;status&quot;: &quot;open&quot;,
         &quot;priority&quot;: &quot;medium&quot;,
         &quot;department&quot;: &quot;nemo odit quia&quot;,
         &quot;category&quot;: {
-            &quot;id&quot;: 38,
+            &quot;id&quot;: 50,
             &quot;name&quot;: &quot;mollitia deleniti&quot;
         },
         &quot;requester&quot;: {
-            &quot;id&quot;: 46,
+            &quot;id&quot;: 62,
             &quot;name&quot;: &quot;Prof. Annabelle Kshlerin&quot;
         },
         &quot;assignee&quot;: null,
         &quot;first_responded_at&quot;: null,
         &quot;resolved_at&quot;: null,
-        &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;,
-        &quot;updated_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
+        &quot;created_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;
     }
 }</code>
  </pre>
@@ -1187,7 +1187,7 @@ pending or resolved ticket back to open. Closed tickets take no replies.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/tickets/1/comments" \
+    "https://helpdesk-dfru.onrender.com/api/v1/tickets/1/comments" \
     --header "Authorization: Bearer {YOUR_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -1199,7 +1199,7 @@ pending or resolved ticket back to open. Closed tickets take no replies.</p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/tickets/1/comments"
+    "https://helpdesk-dfru.onrender.com/api/v1/tickets/1/comments"
 );
 
 const headers = {
@@ -1228,14 +1228,14 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
-        &quot;id&quot;: 46,
+        &quot;id&quot;: 50,
         &quot;body&quot;: &quot;Et animi quos velit et fugiat. Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci.&quot;,
         &quot;author&quot;: {
-            &quot;id&quot;: 48,
+            &quot;id&quot;: 64,
             &quot;name&quot;: &quot;Gerhard Beier&quot;
         },
         &quot;from_support&quot;: false,
-        &quot;created_at&quot;: &quot;2026-11-30T10:05:26.000000Z&quot;
+        &quot;created_at&quot;: &quot;2026-11-30T13:08:18.000000Z&quot;
     }
 }</code>
  </pre>

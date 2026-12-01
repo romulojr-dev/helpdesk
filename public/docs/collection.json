@@ -5,12 +5,12 @@
             "key": "baseUrl",
             "type": "string",
             "name": "string",
-            "value": "http:\/\/localhost:8000"
+            "value": "https:\/\/helpdesk-dfru.onrender.com"
         }
     ],
     "info": {
         "name": "Helpdesk API",
-        "_postman_id": "cf21f557-817f-4474-b284-ab111fc23c80",
+        "_postman_id": "ade234ab-b608-47e8-8e3d-b4f484c23ccc",
         "description": "Tickets and replies over JSON, with the same permissions as the web app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -127,7 +127,7 @@
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\"data\":[{\"id\":57,\"subject\":\"Eius et animi quos velit et.\",\"description\":\"Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"dolores enim non\",\"category\":{\"id\":34,\"name\":\"consequatur aut\"},\"requester\":{\"id\":41,\"name\":\"Prof. Mina Bauch\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T10:05:26.000000Z\",\"updated_at\":\"2026-11-30T10:05:26.000000Z\"},{\"id\":58,\"subject\":\"Tempora ex voluptatem laboriosam praesentium quis.\",\"description\":\"Fugit deleniti distinctio eum doloremque id aut libero. Veniam corporis dolorem mollitia. Nemo odit quia officia est dignissimos. Blanditiis odio veritatis excepturi doloribus delectus fugit.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"ut et recusandae\",\"category\":{\"id\":35,\"name\":\"voluptate accusamus\"},\"requester\":{\"id\":42,\"name\":\"Liliana Conroy\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T10:05:26.000000Z\",\"updated_at\":\"2026-11-30T10:05:26.000000Z\"}],\"links\":{\"first\":\"\\\/?page=1\",\"last\":\"\\\/?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"\\\/?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"path\":\"\\\/\",\"per_page\":20,\"to\":2,\"total\":2}}",
+                            "body": "{\"data\":[{\"id\":69,\"subject\":\"Eius et animi quos velit et.\",\"description\":\"Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"dolores enim non\",\"category\":{\"id\":46,\"name\":\"consequatur aut\"},\"requester\":{\"id\":57,\"name\":\"Prof. Mina Bauch\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T13:08:18.000000Z\",\"updated_at\":\"2026-11-30T13:08:18.000000Z\"},{\"id\":70,\"subject\":\"Tempora ex voluptatem laboriosam praesentium quis.\",\"description\":\"Fugit deleniti distinctio eum doloremque id aut libero. Veniam corporis dolorem mollitia. Nemo odit quia officia est dignissimos. Blanditiis odio veritatis excepturi doloribus delectus fugit.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"ut et recusandae\",\"category\":{\"id\":47,\"name\":\"voluptate accusamus\"},\"requester\":{\"id\":58,\"name\":\"Liliana Conroy\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T13:08:18.000000Z\",\"updated_at\":\"2026-11-30T13:08:18.000000Z\"}],\"links\":{\"first\":\"\\\/?page=1\",\"last\":\"\\\/?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"\\\/?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"path\":\"\\\/\",\"per_page\":20,\"to\":2,\"total\":2}}",
                             "name": ""
                         }
                     ]
@@ -162,7 +162,7 @@
                         {
                             "header": [],
                             "code": 201,
-                            "body": "{\"data\":{\"id\":59,\"subject\":\"Eius et animi quos velit et.\",\"description\":\"Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"tempora ex voluptatem\",\"category\":{\"id\":36,\"name\":\"non facere\"},\"requester\":{\"id\":43,\"name\":\"Prof. Mina Bauch\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T10:05:26.000000Z\",\"updated_at\":\"2026-11-30T10:05:26.000000Z\"}}",
+                            "body": "{\"data\":{\"id\":71,\"subject\":\"Eius et animi quos velit et.\",\"description\":\"Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci. Nostrum qui commodi incidunt iure.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"tempora ex voluptatem\",\"category\":{\"id\":48,\"name\":\"non facere\"},\"requester\":{\"id\":59,\"name\":\"Prof. Mina Bauch\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T13:08:18.000000Z\",\"updated_at\":\"2026-11-30T13:08:18.000000Z\"}}",
                             "name": ""
                         },
                         {
@@ -208,7 +208,7 @@
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\"data\":{\"id\":60,\"subject\":\"Adipisci quidem nostrum qui commodi incidunt iure.\",\"description\":\"Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"corporis dolorem mollitia\",\"category\":{\"id\":37,\"name\":\"aliquam veniam\"},\"requester\":{\"id\":44,\"name\":\"Prof. Annabelle Kshlerin\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T10:05:26.000000Z\",\"updated_at\":\"2026-11-30T10:05:26.000000Z\",\"comments\":[{\"id\":45,\"body\":\"Odit quia officia est dignissimos neque blanditiis odio. Excepturi doloribus delectus fugit qui repudiandae laboriosam. Alias tenetur ratione nemo voluptate accusamus ut et.\",\"author\":{\"id\":45,\"name\":\"Fausto Conroy\"},\"from_support\":false,\"created_at\":\"2026-11-30T10:05:26.000000Z\"}]}}",
+                            "body": "{\"data\":{\"id\":72,\"subject\":\"Adipisci quidem nostrum qui commodi incidunt iure.\",\"description\":\"Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"corporis dolorem mollitia\",\"category\":{\"id\":49,\"name\":\"aliquam veniam\"},\"requester\":{\"id\":60,\"name\":\"Prof. Annabelle Kshlerin\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T13:08:18.000000Z\",\"updated_at\":\"2026-11-30T13:08:18.000000Z\",\"comments\":[{\"id\":49,\"body\":\"Odit quia officia est dignissimos neque blanditiis odio. Excepturi doloribus delectus fugit qui repudiandae laboriosam. Alias tenetur ratione nemo voluptate accusamus ut et.\",\"author\":{\"id\":61,\"name\":\"Fausto Conroy\"},\"from_support\":false,\"created_at\":\"2026-11-30T13:08:18.000000Z\"}]}}",
                             "name": ""
                         },
                         {
@@ -263,7 +263,7 @@
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\"data\":{\"id\":61,\"subject\":\"Adipisci quidem nostrum qui commodi incidunt iure.\",\"description\":\"Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"nemo odit quia\",\"category\":{\"id\":38,\"name\":\"mollitia deleniti\"},\"requester\":{\"id\":46,\"name\":\"Prof. Annabelle Kshlerin\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T10:05:26.000000Z\",\"updated_at\":\"2026-11-30T10:05:26.000000Z\"}}",
+                            "body": "{\"data\":{\"id\":73,\"subject\":\"Adipisci quidem nostrum qui commodi incidunt iure.\",\"description\":\"Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora. Voluptatem laboriosam praesentium quis adipisci.\",\"status\":\"open\",\"priority\":\"medium\",\"department\":\"nemo odit quia\",\"category\":{\"id\":50,\"name\":\"mollitia deleniti\"},\"requester\":{\"id\":62,\"name\":\"Prof. Annabelle Kshlerin\"},\"assignee\":null,\"first_responded_at\":null,\"resolved_at\":null,\"created_at\":\"2026-11-30T13:08:18.000000Z\",\"updated_at\":\"2026-11-30T13:08:18.000000Z\"}}",
                             "name": ""
                         },
                         {
@@ -318,7 +318,7 @@
                         {
                             "header": [],
                             "code": 201,
-                            "body": "{\"data\":{\"id\":46,\"body\":\"Et animi quos velit et fugiat. Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci.\",\"author\":{\"id\":48,\"name\":\"Gerhard Beier\"},\"from_support\":false,\"created_at\":\"2026-11-30T10:05:26.000000Z\"}}",
+                            "body": "{\"data\":{\"id\":50,\"body\":\"Et animi quos velit et fugiat. Nihil accusantium harum mollitia modi deserunt. Ab provident perspiciatis quo omnis nostrum aut adipisci.\",\"author\":{\"id\":64,\"name\":\"Gerhard Beier\"},\"from_support\":false,\"created_at\":\"2026-11-30T13:08:18.000000Z\"}}",
                             "name": ""
                         },
                         {

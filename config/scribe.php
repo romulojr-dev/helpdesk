@@ -24,8 +24,8 @@ return [
         Customers see and create their own tickets. Agents and admins see every ticket and can change it.
         INTRO,
 
-    // The address shown in the examples. Set SCRIBE_BASE_URL when generating for a live site.
-    'base_url' => env('SCRIBE_BASE_URL', 'http://localhost:8000'),
+    // The address shown in the examples. Set SCRIBE_BASE_URL to generate for another one.
+    'base_url' => env('SCRIBE_BASE_URL', 'https://helpdesk-dfru.onrender.com'),
 
     'routes' => [
         [
