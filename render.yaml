@@ -50,6 +50,9 @@ services:
         value: info
       - key: DEMO_MODE
         value: 'true'
+      # Discord or Slack webhook for urgent tickets. Leave empty to switch it off.
+      - key: HELPDESK_ALERT_WEBHOOK_URL
+        sync: false
       # Error reporting. Leave empty until the Sentry project exists.
       - key: SENTRY_LARAVEL_DSN
         sync: false

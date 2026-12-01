@@ -39,7 +39,7 @@ All three roles are open to anyone in one click, with no sign-up, on a working a
 
 ## Capabilities and Constraints
 
-Built: authentication, the three roles and their authorization rules, one-click demo logins, the data model and demo data, the customer ticket list, the new-ticket form, the ticket page with replies and staff controls, automatic assignment, the agent inbox (views, filters, search, sorting, pagination, quick status changes, refresh, notices and keyboard shortcuts), queued email notifications, the admin dashboard with queued CSV export, a REST API with generated docs, a health endpoint and error tracking.
+Built: authentication, the three roles and their authorization rules, one-click demo logins, the data model and demo data, the customer ticket list, the new-ticket form, the ticket page with replies and staff controls, automatic assignment, the agent inbox (views, filters, search, sorting, pagination, quick status changes, refresh, notices and keyboard shortcuts), queued email notifications, Discord or Slack alerts for urgent tickets, the admin dashboard with queued CSV export, a REST API with generated docs, a health endpoint and error tracking.
 
 Not yet done: the first deployment.
 
@@ -50,6 +50,7 @@ Terminology and rules:
 - The ticket form has subject, category and description, nothing else.
 - Staff may set any status, including reopening a closed ticket. Resolving or closing records the resolved time; reopening clears it.
 - Only active agents can be assigned.
+- When a chat webhook is set, making an unfinished ticket urgent alerts that channel, at most once an hour for each ticket.
 - Customers read statuses as "Waiting for support" (open), "Waiting for you" (pending), "Resolved" and "Closed". Staff read the stored words.
 - Customers see who handles their ticket, its priority and, until staff first reply, when that reply is due. Once the time passes, the ticket says support is running late.
 - The interface has a light theme only.
@@ -60,7 +61,7 @@ Terminology and rules:
 
 Stack: Laravel 13, Livewire 4, Alpine.js, Tailwind CSS, MySQL 8.
 
-Out of scope: SLA timers and alerts, canned replies, knowledge base, AI auto-tagging, audit log, user management screens. Attachments and a chat webhook are optional extras after the core is finished.
+Out of scope: SLA timers and alerts, canned replies, knowledge base, AI auto-tagging, audit log, user management screens. Attachments are an optional extra after the core is finished.
 
 ## Brand Commitments
 
